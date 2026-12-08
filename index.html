@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Kids | Un universo donde aprendes jugando</title>
+  <meta name="description" content="Nova Kids: aprendizaje lúdico para niñas y niños de 7 a 12 años en Babahoyo." />
+  <style>
+    :root{--ink:#f8f7ff;--muted:#c9c5e7;--space:#090b2c;--violet:#7c3aed;--cyan:#29d5f2;--yellow:#ffd83d;--card:rgba(23,22,83,.78)}
+    *{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 80% 10%,#3c1a7d 0,transparent 28%),radial-gradient(circle at 10% 90%,#102e79 0,transparent 32%),var(--space);line-height:1.5}
+    a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:900;font-size:1.45rem;letter-spacing:.04em}.brand span{color:var(--cyan)}.nav a{font-size:.95rem;color:var(--muted)}
+    .hero{min-height:680px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:60px 0 90px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(3.2rem,7vw,6.6rem);line-height:.92;margin:18px 0 24px;max-width:700px}.hero h1 em{font-style:normal;color:var(--yellow)}.hero p{font-size:1.18rem;color:var(--muted);max-width:560px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:999px;font-weight:850;transition:.2s transform,.2s box-shadow}.button:hover{transform:translateY(-2px)}.primary{background:#25d366;color:#062b16;box-shadow:0 12px 28px #25d36644}.secondary{border:1px solid #ffffff35;background:#ffffff0b}.orbit{height:430px;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #35d9ff66;border-radius:50%;transform:rotate(-18deg)}.orbit:before{width:380px;height:160px;box-shadow:0 0 50px #2ad8ff33}.orbit:after{width:300px;height:130px;transform:rotate(40deg);border-color:#a05cff88}.star{font-size:12rem;filter:drop-shadow(0 0 24px #ffd83d);animation:float 4s ease-in-out infinite}.satellite{position:absolute;font-size:3rem;top:18%;right:8%}@keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
+    section{padding:82px 0}.section-head{max-width:680px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1;margin:10px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid #ffffff12;border-radius:24px;padding:24px;box-shadow:0 16px 40px #0002}.card .icon{font-size:2rem}.card h3{margin:14px 0 6px}.card p{color:var(--muted);margin:0}.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.plan{padding:30px;border-radius:28px;background:linear-gradient(145deg,#112d72,#31206e);border:1px solid #ffffff1c}.plan.featured{background:linear-gradient(145deg,#5631a9,#132e75);outline:2px solid #b06cff}.price{font-size:3.5rem;font-weight:900;color:var(--cyan);line-height:1}.plan.featured .price{color:#e1aaff}.plan ul{padding-left:20px;color:var(--muted)}.cta{background:linear-gradient(110deg,#26136b,#124b81);border:1px solid #ffffff1a;border-radius:34px;padding:50px;text-align:center}.cta h2{font-size:clamp(2rem,4vw,3.4rem);margin:0 0 12px}.cta p{color:var(--muted);margin:0 auto 24px;max-width:600px}.footer{padding:30px 0 50px;color:#aaa7cb;font-size:.9rem;text-align:center}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.orbit{height:280px}.star{font-size:8rem}.grid,.plans{grid-template-columns:1fr}.nav a{display:none}.cta{padding:34px 22px}}
+    .orbit:before,.orbit:after{pointer-events:none;max-width:100%}
+    button.star{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;line-height:1.2}
+    button.star{animation:none}
+    .star i,.star span{display:block;font-style:normal}
+    .star i{animation:float 4s ease-in-out infinite}
+    .star:focus-visible,#nova button:focus-visible{outline:3px solid white;outline-offset:3px}
+    html:has(#nova[open]){overflow:hidden}
+    #nova{width:min(1000px,96vw);height:min(700px,92dvh);max-width:none;max-height:none;padding:0;overflow:hidden;
+      color:white;border:1px solid #a79bfc99;border-radius:26px;box-shadow:0 18px 100px #03031fbd;
+      background:radial-gradient(ellipse at 80% 100%,#713b92,transparent 52%),radial-gradient(ellipse at 12% 18%,#203776,transparent 48%),#100f36;
+      user-select:none;container-type:size}
+    #nova::backdrop{background:#03051bc9;backdrop-filter:blur(9px)}
+    #nova canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    #nova button{cursor:pointer;touch-action:manipulation;color:inherit;border:0;font:inherit}
+    #nova [hidden],#nova .tool[hidden]{display:none}
+    #nova canvas:focus{outline:none}
+    .dash{position:absolute;inset:0 0 auto;display:flex;align-items:center;padding:12px 16px;gap:8px;
+      background:linear-gradient(#080e36db,transparent);pointer-events:none}
+    .stats{display:flex;flex:1;align-items:center;justify-content:space-around;font-weight:900;font-size:clamp(16px,3cqw,25px);font-variant-numeric:tabular-nums}
+    .stats b{color:#ffdb4f}.stats #hearts{color:#ff739a;letter-spacing:2px}.stats #timer{color:#84f9ff}
+    #nova .tool{background:#171b48cf;box-shadow:inset 0 0 0 1px #fff4;border-radius:50%;width:44px;height:44px;
+      display:grid;place-items:center;pointer-events:auto;margin-left:auto}
+    #nova .tool:hover{background:#554094}
+    #nova .tool + .tool{margin-left:0}
+    #sound[aria-pressed="true"] .off,#sound[aria-pressed="false"] .on{display:none}
+    @container (width < 350px){.stats{font-size:14px}.dash{padding:6px;gap:2px}}
+    .brief{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;padding:0 16px 4cqh;
+      text-align:center;background:radial-gradient(ellipse closest-side,#11113af2,#11113a99 65%,transparent)}
+    .brief small{text-transform:uppercase;letter-spacing:.17em;font-weight:900;color:#71f0ff;font-size:clamp(11px,2.8cqw,15px)}
+    .brief h2{margin:8px 0 14px;font-weight:1000;letter-spacing:-.055em;font-size:clamp(34px,min(10cqw,12cqh),82px);line-height:1.04;
+      text-shadow:0 5px #5534a7,0 10px 26px #13143d}
+    .brief em{font-style:normal;color:var(--yellow)}
+    .brief p{margin:0 0 22px;max-width:435px;font-size:clamp(16px,2.4cqw,19px);font-weight:550;text-wrap:balance;text-shadow:0 2px 5px #080a21}
+    #nova #launch{padding:13px 36px;border-radius:40px;color:#25154d;font-size:19px;font-weight:900;
+      box-shadow:0 5px #ed8f22,0 10px 30px #ffb13d44;background:linear-gradient(#ffea73,#ffc835)}
+    #nova #launch:hover{filter:brightness(1.1)}
+    #nova #launch:active{transform:translateY(3px)}
+    @container (width < 550px){.dash{padding:8px;gap:4px}.stats{justify-content:space-evenly}.stats #hearts{letter-spacing:0}}
+    @container (height < 460px){.brief{padding:0 44px}.brief p{font-size:14px;margin-bottom:10px}.brief h2{font-size:32px;margin:4px 0 8px}#nova #launch{padding:8px 26px;font-size:16px}}
+    @media(prefers-reduced-motion:reduce){.star i{animation:none}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav"><a class="brand" href="#inicio">NOVA <span>KIDS</span></a><a href="#planes">Ver planes</a></header>
+  <main id="inicio">
+    <section class="wrap hero">
+      <div><div class="eyebrow">Babahoyo · 7 a 12 años</div><h1>Aprender puede ser una <em>aventura.</em></h1><p>Un espacio temático donde niñas y niños exploran, crean y desarrollan nuevas habilidades mientras juegan.</p><div class="actions"><a class="button primary" href="https://wa.me/593978953180?text=Hola%20me%20interesa%20saber%20m%C3%A1s%20%F0%9F%98%8A" target="_blank" rel="noopener">💬 Me interesa saber más</a><a class="button secondary" href="#materias">Conocer el programa</a></div></div>
+      <div class="orbit"><div class="satellite" aria-hidden="true">🪐</div><button class="star" type="button" aria-label="Estrella de Nova Kids"><i><span>⭐</span></i></button></div>
+    </section>
+    <section id="materias"><div class="wrap"><div class="section-head"><div class="eyebrow">Materias principales y extras</div><h2>Crecer jugando, aprender haciendo.</h2><p>Una combinación de habilidades digitales, idiomas, creatividad y pensamiento estratégico para niñas y niños de 7 a 12 años.</p></div><div class="grid"><article class="card"><div class="icon">💻</div><h3>Computación creativa</h3><p>Herramientas digitales, diseño y lógica desde cero.</p></article><article class="card"><div class="icon">🌎</div><h3>Inglés lúdico</h3><p>Vocabulario práctico mediante juegos y dinámicas grupales.</p></article><article class="card"><div class="icon">♟️</div><h3>Ajedrez</h3><p>Concentración y pensamiento estratégico.</p></article><article class="card"><div class="icon">💰</div><h3>Educación financiera</h3><p>Hábitos de ahorro y comprensión del valor del dinero.</p></article><article class="card"><div class="icon">🎨</div><h3>Dibujo creativo</h3><p>Expresión artística e imaginación libre.</p></article><article class="card"><div class="icon">🧠</div><h3>Juegos mentales</h3><p>Agilidad lógica y resolución de retos.</p></article></div></div></section>
+    <section id="horarios"><div class="wrap"><div class="section-head"><div class="eyebrow">Estructura operativa</div><h2>Grupos pequeños, atención cercana.</h2><p>La propuesta contempla turnos de mañana y tarde, separados por edades y con grupos de 5 a 10 niños por aula.</p></div><div class="plans"><article class="plan"><h3>Turno matutino · 08:00–11:00</h3><ul><li>Grupo A: 7–9 años, lunes y miércoles</li><li>Grupo B: 10–12 años, martes y jueves</li><li>Viernes galáctico con materias extra</li></ul></article><article class="plan featured"><h3>Turno vespertino · 14:00–17:00</h3><ul><li>Grupo C: 7–9 años, lunes y miércoles</li><li>Grupo D: 10–12 años, martes y jueves</li><li>Atención personalizada de 5 a 10 niños por aula</li></ul></article></div></div></section>
+    <section id="planes"><div class="wrap"><div class="section-head"><div class="eyebrow">Planes mensuales</div><h2>Una opción para cada ritmo.</h2><p>Ambos planes incluyen refrigerio y una experiencia pensada para las familias.</p></div><div class="plans"><article class="plan"><h3>Plan Básico</h3><div class="price">$90 <small>/ mes</small></div><ul><li>2 días por semana</li><li>2 días de materia principal</li><li>1 materia extra</li><li>Refrigerio incluido</li></ul></article><article class="plan featured"><h3>Plan Supernova</h3><div class="price">$120 <small>/ mes</small></div><ul><li>5 días por semana</li><li>Refuerzo y 2 materias extra</li><li>Viernes galáctico</li><li>Refrigerio incluido</li></ul></article></div></div></section>
+    <section><div class="wrap"><div class="cta"><h2>¿Listos para despegar?</h2><p>Escríbenos y conoce los horarios, cupos disponibles y todos los detalles de Nova Kids.</p><a class="button primary" href="https://wa.me/593978953180?text=Hola%20me%20interesa%20saber%20m%C3%A1s%20%F0%9F%98%8A" target="_blank" rel="noopener">💬 Me interesa saber más</a></div></div></section>
+  </main>
+  <footer class="wrap footer">Nova Kids · Un universo donde aprendes jugando</footer>
+  <dialog id="nova" aria-label="Misión Nova">
+    <canvas tabindex="-1" aria-label="Mueve la nave con las flechas o arrastra el dedo para esquivar asteroides y recoger estrellas."></canvas>
+    <div class="brief">
+      <small>¡Secreto descubierto!</small>
+      <h2>Misión <em>Nova</em></h2>
+      <p></p>
+      <button id="launch" autofocus>¡Despegar!</button>
+    </div>
+    <div class="dash">
+      <div class="stats" hidden>
+        <span><b>★</b> <span id="points">0</span></span>
+        <span id="hearts"></span>
+        <span id="timer"></span>
+      </div>
+      <button class="tool" id="sound" aria-label="Sonido" aria-pressed="true" title="Silenciar">
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+          <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          <path class="off" d="M16 10l5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <button class="tool" id="pause" aria-label="Pausar" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button class="tool" id="leave" aria-label="Cerrar juego">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M4 16L16 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </dialog>
+  <script>
+  (() => {
+    const star = document.querySelector('.star');
+    const game = document.querySelector('#nova');
+    const get = selector => game.querySelector(selector);
+    const canvas = get('canvas'), ctx = canvas.getContext('2d');
+    const launch = get('#launch'), pause = get('#pause'), brief = get('.brief');
+    const points = get('#points'), hearts = get('#hearts'), timer = get('#timer');
+    const keys = new Set();
+    const random = (a,b) => a + Math.random() * (b-a);
+    const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
+    const sky = Array.from({length:170}, () => [Math.random(),Math.random(),random(.4,1.8)]);
+    const duration = 60;
+    let taps = 0, mode = 'closed', frame, last, w, h, unit;
+    let ship, objects, beams, sparks, elapsed, score, lives, nextRock, nextStar, cooldown;
+    let target, pointer, record = 0;
+    try { record = Number(localStorage.getItem('nova.best')) || 0; } catch {}
+
+    // Generate short arcade sounds locally, starting only on a user gesture.
+    const sound = get('#sound');
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    let audio, output, muted = false;
+    try { muted = localStorage.getItem('nova.muted') === 'true'; } catch {}
+    sound.hidden = !AudioEngine;
+    function showSoundState() {
+      sound.setAttribute('aria-pressed', String(!muted));
+      sound.title = muted ? 'Activar sonido' : 'Silenciar';
+    }
+    showSoundState();
+    function enableSound() {
+      if (muted || !AudioEngine || sound.hidden) return;
+      try {
+        audio ??= new AudioEngine();
+        if (audio.state !== 'running') audio.resume().catch(() => {});
+        if (!output) {
+          output = audio.createGain();
+          output.gain.value = .45;
+          output.connect(audio.destination);
+        }
+      } catch { sound.hidden = true; }
+    }
+    function silence() {
+      if (!output) return;
+      const old = output;
+      output = null;
+      old.gain.setTargetAtTime(0, audio.currentTime, .004);
+      setTimeout(() => old.disconnect(), 35);
+    }
+    function tone(from, to, length, level, delay = 0, wave = 'sine', sustain = 0) {
+      if (!output || muted) return;
+      const note = audio.createOscillator(), env = audio.createGain();
+      const start = audio.currentTime + delay, end = start + length;
+      note.type = wave;
+      note.frequency.setValueAtTime(from, start);
+      note.frequency.exponentialRampToValueAtTime(to, end);
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime(level, start + .008);
+      if (sustain) env.gain.linearRampToValueAtTime(level * .55, start + sustain);
+      env.gain.exponentialRampToValueAtTime(.0001, end);
+      note.connect(env).connect(output);
+      note.start(start);
+      note.stop(end);
+    }
+    function laser() {
+      tone(1150, 280, .17, .21, 0, 'sine', .076);
+      tone(1820, 620, .09, .064, 0, 'triangle', .028);
+    }
+    function chime(notes, spacing = .09) {
+      notes.forEach((hz,i) => tone(hz, hz, i === notes.length-1 ? .48 : .26, .19, i*spacing));
+    }
+    sound.onclick = () => {
+      muted = !muted;
+      try { localStorage.setItem('nova.muted', String(muted)); } catch {}
+      showSoundState();
+      if (muted) silence();
+      else if (mode === 'playing') {
+        enableSound();
+        chime([523,784]);
+      }
+    };
+
+    function resize() {
+      const oldW = w, oldH = h;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio,2);
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      unit = clamp(Math.min(w/560,h/510),.63,1.2);
+      if (ship && oldW && oldH) {
+        for (const item of [ship,...objects,...beams,...sparks]) {
+          item.x *= w/oldW;
+          item.y *= h/oldH;
+        }
+        target = null;
+      }
+    }
+    new ResizeObserver(() => {
+      if (game.open) { resize(); draw(); }
+    }).observe(canvas);
+
+    function reset() {
+      elapsed = score = cooldown = 0;
+      lives = 3;
+      nextRock = .95;
+      nextStar = 2.7;
+      ship = {x:w/2, y:h*.84, shield:0};
+      objects = [];
+      beams = [];
+      sparks = [];
+      updateHud();
+    }
+    function updateHud() {
+      points.textContent = score;
+      hearts.textContent = '♥'.repeat(lives) + '♡'.repeat(3-lives);
+      hearts.setAttribute('aria-label', lives + ' vidas');
+      timer.textContent = Math.ceil(duration-elapsed) + ' s';
+    }
+    function release() {
+      keys.clear();
+      pointer = target = null;
+    }
+    function panel(state, label, title, message, action) {
+      mode = state;
+      cancelAnimationFrame(frame);
+      release();
+      brief.hidden = false;
+      get('.stats').hidden = pause.hidden = true;
+      get('small').textContent = label;
+      get('h2').innerHTML = title;
+      get('p').textContent = message;
+      launch.textContent = action;
+      launch.focus({preventScroll:true});
+      draw();
+    }
+    star.addEventListener('click', () => {
+      if (game.open) return;
+      taps++;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const icon = star.querySelector('span');
+        icon.getAnimations().forEach(a => a.cancel());
+        icon.animate([{transform:'scale(.88)'},{transform:'scale('+(1.06+taps*.015)+') rotate(8deg)'},{transform:'none'}],300);
+      }
+      if (taps !== 10) return;
+      taps = 0;
+      game.showModal();
+      ship = null;
+      resize();
+      reset();
+      panel('ready','¡Secreto descubierto!','Misión <em>Nova</em>',
+        'Esquiva asteroides y atrapa estrellas durante 60 segundos. Usa las flechas o arrastra la nave. ¡Dispara sola!', '¡Despegar!');
+    });
+    launch.onclick = () => {
+      if (mode !== 'paused') reset();
+      silence();
+      enableSound();
+      chime(mode === 'paused' ? [392,523] : [262,330,392,523,784]);
+      mode = 'playing';
+      brief.hidden = true;
+      get('.stats').hidden = pause.hidden = false;
+      canvas.focus({preventScroll:true});
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    function freeze() {
+      silence();
+      if (mode === 'playing') panel('paused',score+' puntos · '+timer.textContent,'En <em>pausa</em>',
+        'Tu nave te espera. Sigue cuando quieras.', 'Continuar');
+    }
+    pause.onclick = freeze;
+    window.addEventListener('blur', freeze);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) freeze(); });
+    get('#leave').onclick = () => game.close();
+    game.addEventListener('close', () => {
+      cancelAnimationFrame(frame);
+      silence();
+      audio?.close().catch(() => {});
+      audio = null;
+      mode = 'closed';
+      release();
+      star.focus({preventScroll:true});
+    });
+    game.addEventListener('keydown', e => {
+      if (e.repeat && ['Enter','Space'].includes(e.code)) e.preventDefault();
+      if (e.code === 'KeyP' && !e.repeat && !e.ctrlKey && !e.metaKey) {
+        if (mode === 'paused') launch.click();
+        else freeze();
+      }
+      if (mode !== 'playing' || !e.key.startsWith('Arrow')) return;
+      e.preventDefault();
+      target = null;
+      keys.add(e.key);
+    });
+    game.addEventListener('keyup', e => keys.delete(e.key));
+    function steer(e) {
+      if (e.pointerId !== pointer) return;
+      const rect = canvas.getBoundingClientRect();
+      target = {x:e.clientX-rect.left, y:e.clientY-rect.top-(e.pointerType==='touch'?48:0)};
+    }
+    canvas.onpointerdown = e => {
+      if (mode !== 'playing' || !e.isPrimary) return;
+      pointer = e.pointerId;
+      canvas.setPointerCapture(pointer);
+      steer(e);
+    };
+    canvas.onpointermove = steer;
+    canvas.onlostpointercapture = () => { pointer = null; };
+    canvas.onpointercancel = () => { target = null; };
+
+    function spawn(bonus) {
+      const r = bonus ? 17 : random(19,37);
+      const speed = (bonus ? .21 : random(.15,.24)+elapsed*.0024);
+      objects.push({bonus,r,x:random(r*unit,w-r*unit),y:-r*unit,
+        vx:random(-.05,.05)*w,vy:h*speed,angle:random(0,6)});
+    }
+    function burst(item,color,amount) {
+      for (let i=0;i<12;i++) sparks.push({x:item.x,y:item.y,vx:random(-120,120),vy:random(-125,95),life:.45,color});
+      if (amount) {
+        score += amount;
+        sparks.push({x:item.x,y:item.y,vx:0,vy:-50,life:.8,color,amount});
+      }
+    }
+    function update(dt) {
+      elapsed = Math.min(duration,elapsed+dt);
+      const dx = target ? target.x-ship.x : w*(keys.has('ArrowRight')-keys.has('ArrowLeft'));
+      const dy = target ? target.y-ship.y : h*(keys.has('ArrowDown')-keys.has('ArrowUp'));
+      const step = Math.min(1,dt*Math.max(w,h)*.84/(Math.hypot(dx,dy)||1));
+      ship.x = clamp(ship.x+dx*step,26*unit,w-26*unit);
+      ship.y = clamp(ship.y+dy*step,65+25*unit,h-38*unit);
+      ship.shield = Math.max(0,ship.shield-dt);
+      if (elapsed >= nextRock) { spawn(false); nextRock += random(.78,1.12)-elapsed*.008; }
+      if (elapsed >= nextStar) { spawn(true); nextStar += random(3.2,4.8); }
+      cooldown -= dt;
+      if (cooldown <= 0) {
+        laser();
+        for (const side of [-1,1]) beams.push({x:ship.x+side*15*unit,y:ship.y-8*unit});
+        cooldown += .27;
+      }
+      for (const beam of beams) beam.y -= dt*h*1.08;
+      beams = beams.filter(b => b.y > -20);
+      for (const p of sparks) {
+        p.x += p.vx*dt; p.y += p.vy*dt; p.life -= dt;
+      }
+      sparks = sparks.filter(p => p.life>0);
+      for (const o of objects) {
+        o.x += o.vx*dt; o.y += o.vy*dt; o.angle += dt*.55;
+        const r = o.r*unit;
+        if (o.x < r || o.x > w-r) o.vx = -Math.sign(o.x-w/2)*Math.abs(o.vx);
+        if (!o.bonus) {
+          const hit = beams.findIndex(b => Math.hypot(b.x-o.x,b.y-o.y)<r+5*unit);
+          if (hit >= 0) {
+            beams.splice(hit,1);
+            tone(330, 65, .19, .24, 0, 'triangle');
+            burst(o,'#7cffff',10);
+            o.gone = true;
+            continue;
+          }
+        }
+        if (Math.hypot(o.x-ship.x,o.y-ship.y) < r+(o.bonus?22:10)*unit) {
+          if (o.bonus) {
+            chime([784,988,1319], .065);
+            burst(o,'#ffdc49',50);
+          }
+          else if (!ship.shield) {
+            lives--;
+            tone(280, 90, .38, .24, 0, 'triangle');
+            tone(196, 82, .28, .17, .13);
+            ship.shield = 2;
+            burst(o,'#ff769d',0);
+          }
+          o.gone = true;
+        }
+      }
+      objects = objects.filter(o => !o.gone && o.y < h+o.r*unit);
+      updateHud();
+      if (!lives || elapsed >= duration) {
+        chime(lives ? [523,659,784,1047,784,1047] : [494,392,330,262], .145);
+        const best = score > record;
+        record = Math.max(score,record);
+        try { localStorage.setItem('nova.best',record); } catch {}
+        panel('finished',best?'¡Nuevo récord!':'Misión Nova',lives?'¡Lo <em>lograste!</em>':'¡Buen <em>vuelo!</em>',
+          score+' puntos · Récord de este dispositivo: '+record, 'Jugar otra vez');
+      }
+    }
+    function tick(now) {
+      if (!game.open || mode !== 'playing') return;
+      let delta = Math.min(.25,Math.max(0,(now-last)/1000));
+      last = now;
+      while (delta>0 && mode === 'playing') {
+        const dt = Math.min(delta,1/100);
+        update(dt);
+        delta -= dt;
+      }
+      if (mode === 'playing') {
+        draw();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    function disc(x,y,r,fill) {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fill();
+    }
+    function shape(d,fill) {
+      ctx.fillStyle = fill;
+      ctx.fill(new Path2D(d));
+    }
+    function rock(x,y,r,angle) {
+      ctx.save();
+      ctx.translate(x,y); ctx.rotate(angle); ctx.scale(r/30,r/30);
+      shape('M-29 -8L-17 -25L3 -30L21 -21L30 -4L25 15L10 29L-11 28L-28 13Z','#55257f');
+      shape('M-29 -8L-17 -25L3 -30L21 -21L30 -4L19 14L1 22L-20 16L-28 9Z','#9951bb');
+      shape('M-29 -8L-17 -25L3 -30L21 -21L9 -14L-9 -17L-22 -2L-28 9Z','#dd86ce');
+      for (const [a,b,c] of [[-9,-7,8],[11,6,5],[-12,11,3],[11,-14,3]]) {
+        disc(a,b+2,c,'#c472cb'); disc(a,b,c,'#71328d');
+      }
+      ctx.restore();
+    }
+    function gold(x,y,r) {
+      ctx.save();
+      ctx.translate(x,y); ctx.scale(r/20,r/20);
+      ctx.shadowColor = '#ffac00'; ctx.shadowBlur = 15;
+      const outline = 'M-3 -18Q0 -24 3 -18L8 -9L18 -7Q24 -6 19 -1L12 6L13 16Q14 22 8 19L0 15L-9 19Q-15 22 -14 16L-12 6L-19 -1Q-24 -6 -18 -7L-8 -9Z';
+      shape(outline,'#ff9900');
+      ctx.shadowBlur = 0;
+      ctx.scale(.88,.88);ctx.translate(0,-1);
+      shape(outline,'#ffe03d');
+      shape('M-2 -16L1 -12L-4 -6L-15 -4L-6 -8Z','#fff9bf');
+      ctx.restore();
+    }
+    function rocket(x,y,scale) {
+      ctx.save();
+      ctx.translate(x,y); ctx.scale(scale,scale);
+      if (ship.shield && mode==='playing') {
+        disc(0,0,33,'#6cffff33');
+        ctx.strokeStyle='#88ffff'; ctx.lineWidth=2;ctx.stroke();
+      }
+      ctx.shadowBlur=14;ctx.shadowColor='#4bfaff';
+      shape('M-7 13Q-8 25 0 '+(35+4*Math.sin(elapsed*38))+'Q8 25 7 13Z','#09deff');
+      shape('M-4 14L0 29L4 14Z','white');
+      ctx.shadowBlur=0;
+      for(let i=0;i<2;i++) {
+        ctx.scale(-1,1);
+        shape('M5 -9L21 6L24 20L4 13Z','#9390ff');
+        shape('M6 -9L21 6L22 12L5 6Z','#fff');
+        shape('M14 11L22 14L24 20L14 16Z','#ff5586');
+      }
+      shape('M0 -29Q-15 -17 -9 15L9 15Q15 -17 0 -29Z','#ecefff');
+      shape('M0 -29Q15 -17 9 15L4 15Q9 -9 0 -29Z','#afb1ff');
+      shape('M0 -29Q-6 -23 -8 -16H8Q6 -23 0 -29M-10 9H10L9 16H-9Z','#ff5381');
+      disc(0,-5,8,'#303178');disc(0,-5,5.8,'#27cffa');disc(-2,-7,2,'white');
+      ctx.restore();
+    }
+    function draw() {
+      ctx.clearRect(0,0,w,h);
+      for (const [x,y,r] of sky) {
+        disc(x*w,(y*h+elapsed*r*11)%h,r,'#dfeaff99');
+      }
+      ctx.save();
+      ctx.translate(w*.09,h*.23);
+      ctx.rotate(-.42);
+      ctx.scale(unit,unit);
+      ctx.globalAlpha=mode==='playing'?.22:.8;
+      const planet = ctx.createLinearGradient(0,-62,0,62);
+      planet.addColorStop(0,'#95eeff');planet.addColorStop(.36,'#5a68e8');planet.addColorStop(1,'#342376');
+      disc(0,0,62,planet);
+      ctx.beginPath();ctx.ellipse(0,0,96,16,0,-.88,Math.PI+.88);
+      ctx.strokeStyle='#b2adff';ctx.lineWidth=7;ctx.stroke();
+      ctx.restore();
+      if (mode!=='playing') {
+        const scale=Math.min(unit,h/530);
+        rock(w*.88,h*.21,48*scale,.3);
+        rock(w*.78,h*.13,15*scale,.8);
+        rock(w*.12,h*.81,35*scale,1.7);
+        gold(w*.82,h*.78,19*scale);
+        gold(w*.26,h*.18,13*scale);
+        rocket(w/2,h*.84,scale*1.75);
+        return;
+      }
+      for (const o of objects) {
+        if (o.bonus) gold(o.x,o.y,o.r*unit);
+        else rock(o.x,o.y,o.r*unit,o.angle);
+      }
+      ctx.save();
+      ctx.shadowBlur=10;ctx.shadowColor='#0ff';
+      ctx.lineCap='round';ctx.lineWidth=5*unit;ctx.strokeStyle='#78fffa';
+      ctx.beginPath();
+      for (const b of beams) {ctx.moveTo(b.x,b.y);ctx.lineTo(b.x,b.y+12*unit);}
+      ctx.stroke();
+      ctx.restore();
+      rocket(ship.x,ship.y,unit);
+      ctx.save();
+      ctx.font='900 19px system-ui';ctx.textAlign='center';
+      for (const p of sparks) {
+        ctx.globalAlpha=Math.min(1,p.life*4);
+        if (p.amount) {
+          ctx.fillStyle=p.color;
+          ctx.fillText('+'+p.amount,clamp(p.x,23,w-23),Math.max(74,p.y));
+        } else disc(p.x,p.y,3*unit,p.color);
+      }
+      ctx.restore();
+    }
+  })();
+  </script>
+</body>
+</html>
